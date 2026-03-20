@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>TVA Manager Pro — Connexion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --void:#080a0f;--ink:#0d1117;--surface:#111620;--card:#161d2c;
+  --border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.12);
+  --gold:#c9a84c;--gold2:#e8c97a;--gold-dim:rgba(201,168,76,.15);
+  --text:#e8e6df;--text2:#c8c6bf;--muted:#8a8880;--muted2:#5a5855;
+  --red:#f0605a;--green:#2dd4a0;
+  --shadow:0 8px 32px rgba(0,0,0,.4);
+}
+html,body{height:100%;background:var(--void);color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;overflow:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.6;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(201,168,76,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.025) 1px,transparent 1px);
+  background-size:64px 64px;pointer-events:none;z-index:0;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes shake{0%,100%{transform:translateX(0)}10%,30%,50%,70%,90%{transform:translateX(-4px)}20%,40%,60%,80%{transform:translateX(4px)}}
+
+.login-wrapper{
+  position:relative;z-index:1;height:100vh;display:flex;align-items:center;justify-content:center;
+}
+.login-card{
+  width:400px;max-width:92vw;background:var(--card);border:1px solid var(--border2);
+  border-radius:16px;padding:40px 36px 36px;
+  box-shadow:var(--shadow),0 0 80px rgba(201,168,76,.04);
+  animation:fadeUp .6s ease both;
+}
+.login-logo{text-align:center;margin-bottom:32px;}
+.login-logo-icon{
+  width:52px;height:52px;margin:0 auto 14px;
+  background:linear-gradient(135deg,#c9a84c,#8a6d2a);
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-family:'DM Serif Display',serif;font-size:22px;color:#fff;
+  box-shadow:0 4px 20px rgba(201,168,76,.25);
+}
+.login-logo-text{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--text);}
+.login-logo-sub{font-size:.6rem;color:var(--muted2);letter-spacing:3px;text-transform:uppercase;margin-top:4px;font-weight:500;}
+.login-title{font-size:.82rem;color:var(--muted);text-align:center;margin-bottom:28px;font-weight:400;}
+
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:6px;}
+.form-input{
+  width:100%;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--border2);border-radius:10px;color:var(--text);
+  font-family:'Inter',sans-serif;font-size:.88rem;outline:none;transition:all .2s;
+}
+.form-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.12);}
+.form-input::placeholder{color:var(--muted2);}
+
+.login-btn{
+  width:100%;padding:13px;margin-top:8px;border:none;border-radius:10px;
+  background:linear-gradient(135deg,#c9a84c,#a0843a);color:#fff;
+  font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;
+  cursor:pointer;transition:all .25s;letter-spacing:.3px;
+}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(201,168,76,.25);}
+.login-btn:active{transform:translateY(0);}
+.login-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+
+.login-error{
+  display:none;padding:10px 14px;margin-top:14px;
+  background:rgba(240,96,90,.08);border:1px solid rgba(240,96,90,.25);
+  border-radius:8px;font-size:.78rem;color:var(--red);text-align:center;
+}
+.login-error.visible{display:block;animation:shake .4s ease;}
+
+.login-footer{
+  text-align:center;margin-top:24px;font-size:.68rem;color:var(--muted2);
+}
+</style>
+</head>
+<body>
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">T</div>
+      <div class="login-logo-text">TVA Manager</div>
+      <div class="login-logo-sub">Cabinet comptable</div>
+    </div>
+    <div class="login-title">Connectez-vous pour acceder a votre espace</div>
+    <form id="login-form" onsubmit="doLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Identifiant</label>
+        <input class="form-input" id="f-user" type="text" placeholder="Votre nom d'utilisateur" autocomplete="username" autofocus required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mot de passe</label>
+        <input class="form-input" id="f-pass" type="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
+      </div>
+      <button class="login-btn" type="submit" id="login-btn">Se connecter</button>
+      <div class="login-error" id="login-error"></div>
+    </form>
+    <div class="login-footer">TVA Manager Pro &mdash; Acces securise</div>
+  </div>
+</div>
+<script>
+async function doLogin(e){
+  e.preventDefault();
+  const btn=document.getElementById('login-btn');
+  const errEl=document.getElementById('login-error');
+  errEl.classList.remove('visible');
+  btn.disabled=true;btn.textContent='Connexion...';
+  try{
+    const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:document.getElementById('f-user').value,password:document.getElementById('f-pass').value})});
+    const data=await r.json();
+    if(data.ok){window.location.href='/';}
+    else{errEl.textContent=data.error||'Identifiants incorrects';errEl.classList.add('visible');}
+  }catch(ex){errEl.textContent='Erreur de connexion au serveur';errEl.classList.add('visible');}
+  btn.disabled=false;btn.textContent='Se connecter';
+}
+</script>
+</body>
+</html>
